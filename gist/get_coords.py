@@ -3,7 +3,7 @@
 import mdtraj as md
 import numpy as np
 
-# use the last frame (50,000th frame for me)
+# use the last frame of the restrained trajectory (50,000th frame for me)
 with md.open("gist_seed13.dcd") as f:
 	n = len(f)
 t = md.load_frame("gist_seed13.dcd", n-1, top="solvated_system.prmtop")
