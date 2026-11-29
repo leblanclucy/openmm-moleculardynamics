@@ -4,13 +4,13 @@ from scipy.spatial import cKDTree
 
 # change constants based on bulk water md run
 V_VOXEL = 0.50 ** 3
-RHO_0 = 0.0333
-EWW_REF = -9.53
+RHO_0 = 0.03327
+EWW_REF = -11.7217
 
 # load ligand coordinates from last frame of trajectory and topology file
-with md.open("gist_seed13.dcd") as f:
+with md.open("gist_seed13-fixed.dcd") as f:
     n = len(f)
-t = md.load_frame("gist_seed13.dcd", n - 1, top="solvated_system.prmtop")
+t = md.load_frame("gist_seed13-fixed.dcd", n - 1, top="solvated_system.prmtop")
 resnames = {"4YB", "0YB", "ROH"}
 sel = np.array([a.index for a in t.topology.atoms if a.residue.name in resnames and a.element.symbol != "H"])
 lig_xyz = t.xyz[0, sel] * 10.0
@@ -19,7 +19,8 @@ lig_xyz = t.xyz[0, sel] * 10.0
 data = np.loadtxt("gist.out", skiprows=2)
 mask = cKDTree(lig_xyz).query(data[:, 1:4])[0] <= 5.0
 # extract columns of gist.out relevant to what i need to analyze
-g_O, dTS_tr, dTS_or, Esw, Eww = data[mask][:, [5, 7, 9, 11, 13]].T
+# double check gist.out for the correct columns
+g_O, dTS_tr, dTS_or, Esw, Eww = data[mask][:, [5, 7, 9, 13, 15]].T
 
 # sum number of water molecules, enthalpy, and solvent entropy
 n_wat = (g_O * RHO_0).sum() * V_VOXEL
