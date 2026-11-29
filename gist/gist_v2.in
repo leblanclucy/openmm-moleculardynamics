@@ -1,5 +1,6 @@
 # make sure the .dcd output from GIST is 
 #change to your prmtop and trajectory files
+# 25001 50000 2 means analyze the last 25,000 frames (it's total 50k, for 100 ns/save every 2 ps) and skip every other frame (stride of 2)
 parm solvated_system.prmtop
 trajin gist_seed13-fixed.dcd 25001 50000 2
 
@@ -8,6 +9,7 @@ strip :NA,CL
 
 #use the get_coords.py script to get the grid center, grid dimensions, etc. grid spacing is 0.5 A by default
 #make sure your reference density of bulk water matches your water model
+#to get my refdens i ran a bulk water box of opc3 using openmm for 10 ns and i took the density of the final 5 ns, multiplied by avo #, divided by molar mass of h2o * 10^24
 #set temperature as well according to your md run
 gist doorder refdens 0.03327 temp 300 gridcntr 40.17 54.92 36.87 griddim 60 43 64 gridspacn 0.50 out gist.out info gist.info
 
