@@ -1,15 +1,15 @@
 # make sure the .dcd output from GIST is 
 #change to your prmtop and trajectory files
 parm solvated_system.prmtop
-trajin gist_seed13.dcd 1 5000
+trajin gist_seed13-fixed.dcd 25001 50000 2
 
 #remove ions
-strip :Na+,Cl-
+strip :NA,CL
 
 #use the get_coords.py script to get the grid center, grid dimensions, etc. grid spacing is 0.5 A by default
 #make sure your reference density of bulk water matches your water model
 #set temperature as well according to your md run
-gist doorder doeij refdens 0.0334 temp 300 gridcntr 40.37 55.00 36.76 griddim 59 44 64 gridspacn 0.50 out gist.out info gist.info
+gist doorder refdens 0.03327 temp 300 gridcntr 40.17 54.92 36.87 griddim 60 43 64 gridspacn 0.50 out gist.out info gist.info
 
-#execute gist by doing cpptraj gist.in in the terminal
+#execute gist by doing OMP_NUM_THREADS=8 cpptraj.OMP -i gist_v2.in > gist.log 2>&1 in the terminal
 go
