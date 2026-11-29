@@ -64,3 +64,6 @@ simulation.reporters.append(app.StateDataReporter(
     'opc3_bulk.log', 5000, step=True, potentialEnergy=True,
     temperature=True, density=True, progress=True, totalSteps=5000000, speed=True, remainingTime=True
 ))
+
+simulation.step(5000000)
+print('OPC3 water simulation complete.')
