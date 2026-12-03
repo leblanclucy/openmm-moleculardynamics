@@ -14,6 +14,12 @@ import MDAnalysis as mda
 from MDAnalysis.analysis import rms, align
 import mdtraj as md
 
+# if you have an error from num_workers/multiprocessing it's because newer versions of python changed how multiprocessing works, from fork to forkserver by default
+# can fix easily by adding these two lines of code to import multiprocessing and set its method back to fork, otherwise this is optional
+
+import multiprocessing as mp 
+mp.set_start_method("fork", force=True) 
+
 # set key variables to be used for downstream analysis
 
 TOPOLOGY = 'solvated_system.prmtop'
