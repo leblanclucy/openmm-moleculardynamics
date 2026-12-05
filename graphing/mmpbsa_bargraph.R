@@ -24,10 +24,7 @@ summm <- longm |> group_by(enzyme, binding_energy) |> summarize(mean=mean(affini
 
 # plot using ggplot, graphing the means +/- the standard deviations, color coding both by enzyme, grouping by either MM/GBSA or MM/PBSA
 # individual data points AND error bars are both graphed which is the standard for showing reproducibility
-ggplot(summm, aes(x = binding_energy, y = mean, fill = enzyme)) + geom_col(position = position_dodge(width=0.9), color = 'black', linewidth = 0.5) 
-+ geom_errorbar(aes(ymin=lower, ymax=upper), position = position_dodge(width=0.9), width = 0.5) 
-+ geom_point(data = longm, aes(x = binding_energy, y = affinity, fill = enzyme), color = 'grey20', position = position_jitterdodge(jitter.width = 0.35, dodge.width = 0.9), size = 3, show.legend = FALSE) 
-+ scale_fill_manual(values = c(dm='dodgerblue4', ns='green3', cf='orange1', da='mediumorchid1')) + labs(x = 'Binding Affinity Method', y = 'Affinity (kcal mol-1)', fill = 'Enzyme') + theme_classic() + coord_cartesian(ylim = c(-100,0))
+ggplot(summm, aes(x = binding_energy, y = mean, fill = enzyme)) + geom_col(position = position_dodge(width=0.9), color = 'black', linewidth = 0.5) + geom_errorbar(aes(ymin=lower, ymax=upper), position = position_dodge(width=0.9), width = 0.5) + geom_point(data = longm, aes(x = binding_energy, y = affinity, fill = enzyme), color = 'grey30', position = position_jitterdodge(jitter.width = 0.35, dodge.width = 0.9), size = 3, show.legend = FALSE) + scale_fill_manual(values = c(dm='dodgerblue3', cf='darkorange', da='darkorchid1', os='springgreen2')) + labs(x = 'Binding Affinity Method', y = 'Affinity (kcal mol-1)', fill = 'Enzyme') + theme_classic() + coord_cartesian(ylim = c(-100,0))
              
 # export, keep the same hxw for all graphs for each figure, use cairo_ps to save with transparency
 ggsave('mmgpbsa_bar_v1.eps', height=10, width=12, dpi=300, device=cairo_ps)
