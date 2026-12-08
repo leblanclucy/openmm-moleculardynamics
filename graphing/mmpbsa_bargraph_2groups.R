@@ -28,3 +28,14 @@ ggplot(summc, aes(x = binding_energy, y = mean, fill = planttype)) + geom_col(po
              
 # export, keep the same hxw for all graphs for each figure, use cairo_ps to save with transparency
 ggsave('mmgpbsa_carn_bar_v1.eps', height=10, width=10, dpi=300, device=cairo_ps)
+
+# alternate, shorter code, making a different comparison and shorter width
+dfc <- read.csv('mmgpbsa_vss2.csv')
+
+longc <- dfc |> pivot_longer(-replicate, names_to = 'binding_energy', values_to = 'affinity') |> separate(replicate, into = c('type', 'replicate'), sep = '_') |> mutate(binding_energy = factor(binding_energy, levels = unique(binding_energy)), type = factor(type, levels = unique(type)))
+
+summc <- longc |> group_by(type, binding_energy) |> summarize(mean=mean(affinity), sd=sd(affinity), n=n(), .groups='drop') |> mutate(lower = mean-sd, upper = mean+sd)
+
+ggplot(summc, aes(x = binding_energy, y = mean, fill = type)) + geom_col(position = position_dodge(width=0.9), color = 'black', linewidth = 0.5) + geom_errorbar(aes(ymin=lower, ymax=upper), position = position_dodge(width=0.9), width = 0.5) + geom_point(data = longc, aes(x = binding_energy, y = affinity), color = 'grey20', position = position_jitterdodge(jitter.width = 0.35, dodge.width = 0.9), size = 3, show.legend = FALSE) + scale_fill_manual(values = c(dct='grey50', vss='grey95')) + labs(x = 'Binding Affinity Method', y = 'Affinity (kcal mol-1)', fill = 'Enzyme') + theme_classic() + coord_cartesian(ylim = c(-100,0))
+
+ggsave('mmgpbsa_vss_v1.eps', height=10, width=9, dpi=300, device=cairo_ps)
