@@ -28,3 +28,17 @@ ggplot(summs, aes(x=Time_ns, y=mean))+geom_ribbon(aes(ymin = lower, ymax = upper
 
 # export, keep the same hxw for all graphs for each figure, use cairo_ps to save with transparency
 ggsave("sasa_v1.eps", height=5.21, width=7.91, dpi=300, device=cairo_ps)
+
+# alternate code, shorter and preserves order
+order <- c("Dm", "Cf", "Da", "Os")
+colors <- c(Dm="blue4", Cf="orange1", Da="mediumorchid1", Os="green3")
+
+dfs <- read.csv("sasa_holo_wh_v2.csv")
+
+longs <- dfs |> pivot_longer(-Time_ns, names_to=c("condition", "replicate"), names_sep="_", values_to="sasa") |> mutate(condition = factor(condition, levels=order))
+
+summs <- longs |> group_by(condition, Time_ns) |> summarize(mean=mean(sasa), sd=sd(sasa), n=n(), .groups="drop") |> mutate(lower = pmax(mean-sd), upper = mean+sd)
+
+ggplot(summs, aes(x=Time_ns, y=mean))+geom_ribbon(aes(ymin = lower, ymax = upper, fill = condition), alpha=0.35)+geom_line(aes(color=condition), linewidth=0.75)+scale_color_manual(values = colors)+scale_fill_manual(values = colors)+labs(x = "Time (ns)", y="SASA (nm^2)", color=NULL)+theme_classic()+coord_cartesian(ylim = c(125,160))
+
+ggsave("sasa_holo_whole_v4.eps", height=5.21, width=7.91, dpi=300, device=cairo_ps)
